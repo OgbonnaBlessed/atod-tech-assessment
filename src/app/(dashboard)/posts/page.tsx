@@ -1,5 +1,11 @@
-const page = () => {
-  return <div>page</div>;
+import type { Metadata } from "next";
+
+import { PostsView } from "@/components/posts/posts-view";
+
+export const metadata: Metadata = {
+  title: "Posts",
 };
 
-export default page;
+export default function PostsPage() {
+  return <PostsView />;
+}
