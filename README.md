@@ -2,8 +2,8 @@
 
 A responsive dashboard built with **Next.js (App Router) + TypeScript** that lists posts from the [JSONPlaceholder](https://jsonplaceholder.typicode.com) API in a paginated table and lets you create new posts.
 
-- **Live app:** _add your deployed URL here_
-- **Repository:** _add your GitHub URL here_
+- **Live app:** _https://atod-tech-assessment.vercel.app/_
+- **Repository:** _https://github.com/OgbonnaBlessed/atod-tech-assessment_
 
 ## Tech stack
 
