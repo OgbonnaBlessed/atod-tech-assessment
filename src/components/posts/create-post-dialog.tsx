@@ -15,13 +15,10 @@ import {
 } from "@/components/ui/dialog";
 import { useCreatePost } from "@/hooks/use-posts";
 import { getErrorMessage } from "@/lib/errors";
-import type { NewPostInput, Post } from "@/types/post";
-
-interface CreatePostDialogProps {
-  /** Disable the trigger, e.g. until the post list has loaded. */
-  disabled?: boolean;
-  onCreated: (post: Post) => void;
-}
+import { glassStrong, gradientButton } from "@/lib/glass";
+import { cn } from "@/lib/utils";
+import type { CreatePostDialogProps } from "@/types/post-components";
+import type { NewPostInput } from "@/types/post";
 
 export function CreatePostDialog({
   disabled,
@@ -47,9 +44,8 @@ export function CreatePostDialog({
       setOpen(false);
       onCreated(post);
     } catch {
-      // Nothing to do here: the failure is exposed via `createPost.error`
-      // and rendered inside the form. The dialog stays open with the user's
-      // input intact so they can simply try again.
+      // The failure is exposed via `createPost.error` and rendered inside the
+      // form. The dialog stays open with the user's input intact.
     }
   };
 
@@ -57,16 +53,26 @@ export function CreatePostDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger
         render={
-          <Button disabled={disabled} className="w-full sm:w-auto">
+          <Button
+            disabled={disabled}
+            className={cn(
+              gradientButton,
+              "h-10 w-full rounded-xl px-5 sm:w-auto",
+            )}
+          >
             <PlusIcon aria-hidden="true" />
             Create post
           </Button>
         }
       />
 
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Create post</DialogTitle>
+      <DialogContent
+        className={cn(glassStrong, "gap-6 rounded-2xl p-6 sm:max-w-lg sm:p-7")}
+      >
+        <DialogHeader className="gap-1.5">
+          <DialogTitle className="text-xl tracking-tight">
+            Create post
+          </DialogTitle>
           <DialogDescription>
             Add a new post. All fields are required.
           </DialogDescription>

@@ -15,12 +15,11 @@ import {
 import { PostsTable } from "@/components/posts/posts-table";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { POSTS_PAGE_SIZE } from "@/config/posts";
 import { usePosts } from "@/hooks/use-posts";
 import { getErrorMessage } from "@/lib/errors";
 import { filterPostsByTitle } from "@/lib/posts";
 import type { Post } from "@/types/post";
-
-const PAGE_SIZE = 10;
 
 export function PostsView() {
   const {
@@ -81,17 +80,27 @@ export function PostsView() {
           title="No matching posts"
           description={`Nothing has a title containing "${search.trim()}". Try a different search.`}
         >
-          <Button variant="outline" onClick={() => handleSearchChange("")}>
+          <Button
+            variant="outline"
+            className="h-10 rounded-xl bg-transparent"
+            onClick={() => handleSearchChange("")}
+          >
             Clear search
           </Button>
         </PostsEmptyState>
       );
     }
 
-    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    const totalPages = Math.max(
+      1,
+      Math.ceil(filtered.length / POSTS_PAGE_SIZE),
+    );
     // Derived rather than stored, so the page can never point past the end.
     const page = Math.min(requestedPage, totalPages);
-    const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+    const pageItems = filtered.slice(
+      (page - 1) * POSTS_PAGE_SIZE,
+      page * POSTS_PAGE_SIZE,
+    );
 
     return (
       <div className="space-y-4">
@@ -104,7 +113,7 @@ export function PostsView() {
           page={page}
           totalPages={totalPages}
           totalItems={filtered.length}
-          pageSize={PAGE_SIZE}
+          pageSize={POSTS_PAGE_SIZE}
           onPageChange={setRequestedPage}
         />
       </div>
@@ -112,11 +121,13 @@ export function PostsView() {
   };
 
   return (
-    <div className="space-y-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">Posts</h1>
-          <p className="text-muted-foreground">
+    <div className="space-y-8">
+      <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-2">
+          <h1 className="bg-linear-to-br from-foreground via-foreground to-violet-600 bg-clip-text text-3xl font-semibold tracking-tight text-transparent sm:text-4xl dark:to-violet-300">
+            Posts
+          </h1>
+          <p className="max-w-md text-muted-foreground">
             Browse every post and add new ones.
           </p>
         </div>
@@ -126,7 +137,11 @@ export function PostsView() {
       </header>
 
       {createdPost && (
-        <Alert variant="success" role="status" className="pr-12">
+        <Alert
+          variant="success"
+          role="status"
+          className="rounded-2xl pr-12 backdrop-blur-xl"
+        >
           <CircleCheckIcon aria-hidden="true" />
           <AlertTitle>Post created</AlertTitle>
           <AlertDescription>
@@ -135,7 +150,7 @@ export function PostsView() {
           <Button
             variant="ghost"
             size="icon"
-            className="absolute top-2 right-2 size-7 hover:bg-success/15 hover:text-success"
+            className="absolute top-2 right-2 size-7 rounded-lg hover:bg-success/15 hover:text-success"
             onClick={() => setCreatedPost(null)}
             aria-label="Dismiss message"
           >
@@ -146,9 +161,12 @@ export function PostsView() {
 
       <PostsStats posts={posts} />
 
-      {hasPosts && <PostsSearch value={search} onChange={handleSearchChange} />}
-
-      {renderContent()}
+      <section aria-label="Post list" className="space-y-4">
+        {hasPosts && (
+          <PostsSearch value={search} onChange={handleSearchChange} />
+        )}
+        {renderContent()}
+      </section>
     </div>
   );
 }

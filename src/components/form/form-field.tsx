@@ -6,6 +6,13 @@ import { useField } from "formik";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { glassInput } from "@/lib/glass";
+import { cn } from "@/lib/utils";
+import type {
+  FieldMessagesProps,
+  FormFieldProps,
+  FormTextareaProps,
+} from "@/types/form";
 
 /**
  * Formik-connected inputs. Each one renders a real <label> tied to the control,
@@ -27,13 +34,6 @@ function useFormFieldState<Value>(name: string, hint?: string) {
   return { field, id, error, hintId, errorId, describedBy };
 }
 
-interface FieldMessagesProps {
-  hint?: string;
-  hintId?: string;
-  error?: string;
-  errorId?: string;
-}
-
 function FieldMessages({ hint, hintId, error, errorId }: FieldMessagesProps) {
   return (
     <>
@@ -51,29 +51,11 @@ function FieldMessages({ hint, hintId, error, errorId }: FieldMessagesProps) {
   );
 }
 
-type ManagedProps =
-  | "name"
-  | "id"
-  | "value"
-  | "defaultValue"
-  | "onChange"
-  | "onBlur"
-  | "aria-invalid"
-  | "aria-describedby";
-
-interface FormFieldProps extends Omit<
-  React.ComponentProps<"input">,
-  ManagedProps
-> {
-  name: string;
-  label: string;
-  hint?: string;
-}
-
 export function FormField({
   name,
   label,
   hint,
+  className,
   ...inputProps
 }: FormFieldProps) {
   const { field, id, error, hintId, errorId, describedBy } = useFormFieldState<
@@ -89,6 +71,7 @@ export function FormField({
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
+        className={cn("h-10 rounded-xl", glassInput, className)}
       />
       <FieldMessages
         hint={hint}
@@ -100,19 +83,11 @@ export function FormField({
   );
 }
 
-interface FormTextareaProps extends Omit<
-  React.ComponentProps<"textarea">,
-  ManagedProps
-> {
-  name: string;
-  label: string;
-  hint?: string;
-}
-
 export function FormTextarea({
   name,
   label,
   hint,
+  className,
   ...textareaProps
 }: FormTextareaProps) {
   const { field, id, error, hintId, errorId, describedBy } =
@@ -127,6 +102,7 @@ export function FormTextarea({
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
+        className={cn("rounded-xl", glassInput, className)}
       />
       <FieldMessages
         hint={hint}

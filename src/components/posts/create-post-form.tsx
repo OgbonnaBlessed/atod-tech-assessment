@@ -7,6 +7,8 @@ import { CircleAlertIcon, LoaderCircleIcon } from "lucide-react";
 import { FormField, FormTextarea } from "@/components/form/form-field";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { gradientButton } from "@/lib/glass";
+import { cn } from "@/lib/utils";
 import {
   createPostSchema,
   postFormInitialValues,
@@ -14,29 +16,17 @@ import {
   USER_ID_MIN,
   type PostFormValues,
 } from "@/lib/validation/post";
-import type { NewPostInput } from "@/types/post";
-
-interface CreatePostFormProps {
-  /**
-   * Resolves once the attempt has finished, whether it succeeded or failed.
-   * Formik uses the returned promise to clear its "submitting" state.
-   */
-  onSubmit: (input: NewPostInput) => Promise<void>;
-  onCancel: () => void;
-  /** A message to show when the server request failed. */
-  errorMessage?: string | null;
-}
+import type {
+  CreatePostFormProps,
+  FocusFirstInvalidFieldProps,
+} from "@/types/post-components";
 
 /**
  * After a failed submit attempt, move keyboard focus to the first invalid
  * field so keyboard and screen-reader users land on the problem. It fires once
  * per attempt, so it never steals focus while the user is correcting a field.
  */
-function FocusFirstInvalidField({
-  formRef,
-}: {
-  formRef: React.RefObject<HTMLFormElement | null>;
-}) {
+function FocusFirstInvalidField({ formRef }: FocusFirstInvalidFieldProps) {
   const { submitCount, isSubmitting, isValid } =
     useFormikContext<PostFormValues>();
   const handledAttempt = useRef(0);
@@ -114,19 +104,23 @@ export function CreatePostForm({
           />
 
           {errorMessage && (
-            <Alert variant="destructive">
+            <Alert
+              variant="destructive"
+              className="rounded-xl border-destructive/30 bg-destructive/10 backdrop-blur-md"
+            >
               <CircleAlertIcon aria-hidden="true" />
               <AlertTitle>Couldn&apos;t create the post</AlertTitle>
               <AlertDescription>{errorMessage}</AlertDescription>
             </Alert>
           )}
 
-          <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-2 border-t border-foreground/10 pt-5 sm:flex-row sm:justify-end">
             <Button
               type="button"
               variant="outline"
               onClick={onCancel}
               disabled={isSubmitting}
+              className="h-10 rounded-xl bg-transparent"
             >
               Cancel
             </Button>
@@ -134,6 +128,7 @@ export function CreatePostForm({
               type="submit"
               disabled={isSubmitting}
               aria-busy={isSubmitting}
+              className={cn(gradientButton, "h-10 rounded-xl px-5")}
             >
               {isSubmitting ? (
                 <>

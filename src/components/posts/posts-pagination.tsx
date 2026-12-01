@@ -1,15 +1,10 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { glass, gradientButton } from "@/lib/glass";
 import { getPageRange } from "@/lib/pagination";
-
-interface PostsPaginationProps {
-  page: number;
-  totalPages: number;
-  totalItems: number;
-  pageSize: number;
-  onPageChange: (page: number) => void;
-}
+import { cn } from "@/lib/utils";
+import type { PostsPaginationProps } from "@/types/post-components";
 
 export function PostsPagination({
   page,
@@ -23,7 +18,12 @@ export function PostsPagination({
   const pages = getPageRange(page, totalPages);
 
   return (
-    <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+    <div
+      className={cn(
+        glass,
+        "flex flex-col items-center justify-between gap-3 rounded-2xl px-4 py-3 sm:flex-row sm:px-5",
+      )}
+    >
       <p className="text-sm text-muted-foreground" aria-live="polite">
         Showing{" "}
         <span className="font-medium text-foreground tabular-nums">
@@ -42,6 +42,7 @@ export function PostsPagination({
             <Button
               variant="outline"
               size="sm"
+              className="rounded-lg bg-transparent"
               onClick={() => onPageChange(page - 1)}
               disabled={page <= 1}
               aria-label="Go to previous page"
@@ -70,7 +71,10 @@ export function PostsPagination({
                 <Button
                   variant={item === page ? "default" : "ghost"}
                   size="sm"
-                  className="min-w-8 px-2 tabular-nums"
+                  className={cn(
+                    "min-w-8 rounded-lg px-2 tabular-nums",
+                    item === page && gradientButton,
+                  )}
                   onClick={() => onPageChange(item)}
                   aria-label={`Go to page ${item}`}
                   aria-current={item === page ? "page" : undefined}
@@ -85,6 +89,7 @@ export function PostsPagination({
             <Button
               variant="outline"
               size="sm"
+              className="rounded-lg bg-transparent"
               onClick={() => onPageChange(page + 1)}
               disabled={page >= totalPages}
               aria-label="Go to next page"
